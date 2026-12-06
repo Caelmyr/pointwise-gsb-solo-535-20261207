@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#341e17">
+  <title>Clause Loom</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header><div class="mast"><div><h1>Clause Loom</h1><p>Fold a numbered ribbon by choosing which neighbors to join first.</p></div><div class="buttons"><button id="save" type="button">Save shift</button><label class="file">Open shift<input id="load" type="file" accept=".json,application/json"></label></div></div></header>
+  <main>
+    <div id="sources" aria-label="Original ribbons"></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="ribbon-panel" aria-labelledby="ribbon-heading">
+      <div class="heading"><h2 id="ribbon-heading">Original ribbon</h2><span class="stamp" id="lot"></span></div>
+      <div id="facings"></div>
+      <div id="loom"></div>
+      <div class="buttons utility"><button id="legacy" type="button">Download old card</button><label class="file">Open old PNG<input id="old-file" type="file" accept=".png,image/png"></label><button id="original" type="button">Download actual CSV</button></div>
+      <p id="old-status"></p>
+    </section>
+    <div class="columns">
+      <section class="panel" aria-labelledby="plan-heading"><h2 id="plan-heading">Fold order</h2><div id="planner"></div></section>
+      <section class="panel" aria-labelledby="journal-heading"><h2 id="journal-heading">Actual folds</h2><div id="history"></div><div class="buttons utility"><button id="retain" type="button">Keep comparison record</button></div><div id="compare"></div></section>
+    </div>
+    <section class="panel" aria-labelledby="stands-heading"><h2 id="stands-heading">Receiving stands</h2><div id="receivers"></div></section>
+    <canvas id="old-card" width="308" height="140" hidden></canvas>
+  </main>
+</body>
+</html>
