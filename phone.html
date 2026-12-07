@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Clause Loom · 390px shift frame</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="phone.css">
+  <script type="module" src="src/phone-app.mjs"></script>
+</head>
+<body data-frame="shift">
+  <main class="phone-shell">
+    <header class="phone-head">
+      <h1>Clause Loom phone</h1>
+      <span class="stamp" id="frame-badge"></span>
+    </header>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <h2 id="frame-title">No continuation loaded</h2>
+      <p class="explain">Open a 390px shift packet downloaded from the desk after the true G1 fold. The frame only continues folds whose whole tree still satisfies the current limits.</p>
+      <div class="buttons utility">
+        <label class="file">Open continuation<input id="open" type="file" accept=".json,application/json"></label>
+        <button id="download" type="button">Download continued packet</button>
+        <button id="download-ruler-csv" type="button">Ruler CSV</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>True modular steps</h2>
+      <table class="history phone-table"><thead><tr><th>Gap</th><th>Children</th><th>m</th><th>raw</th><th>q</th><th>out</th></tr></thead><tbody id="steps"></tbody></table>
+      <p class="readout" id="verdict"></p>
+      <div class="buttons" id="actions"></div>
+    </section>
+  </main>
+</body>
+</html>

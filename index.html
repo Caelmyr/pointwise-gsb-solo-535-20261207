@@ -9,8 +9,22 @@
   <script type="module" src="src/app.mjs"></script>
 </head>
 <body>
-  <header><div class="mast"><div><h1>Clause Loom</h1><p>Fold a numbered ribbon by choosing which neighbors to join first.</p></div><div class="buttons"><button id="save" type="button">Save shift</button><label class="file">Open shift<input id="load" type="file" accept=".json,application/json"></label></div></div></header>
-  <main>
+  <header><div class="mast"><div><h1>Clause Loom</h1><p>Fold a numbered ribbon by choosing which neighbors to join first.</p></div><div class="buttons">
+    <button id="mode-normal" type="button" aria-pressed="true">Normal rule</button>
+    <button id="mode-ruler" type="button" aria-pressed="false">Central modular ruler</button>
+    <span id="normal-header">
+      <button id="save" type="button">Save shift</button>
+      <label class="file">Open shift<input id="load" type="file" accept=".json,application/json"></label>
+    </span>
+    <span id="ruler-header" hidden>
+      <button id="r-new" type="button">New ruler ribbon</button>
+      <button id="r-save" type="button">Save ruler shift</button>
+      <button id="r-phone" type="button">Download 390px continuation</button>
+      <label class="file">Open ruler shift<input id="r-load" type="file" accept=".json,application/json"></label>
+    </span>
+  </div></div></header>
+
+  <main id="normal-mode">
     <div id="sources" aria-label="Original ribbons"></div>
     <p id="notice" role="status" aria-live="polite"></p>
     <section class="ribbon-panel" aria-labelledby="ribbon-heading">
@@ -26,6 +40,27 @@
     </div>
     <section class="panel" aria-labelledby="stands-heading"><h2 id="stands-heading">Receiving stands</h2><div id="receivers"></div></section>
     <canvas id="old-card" width="308" height="140" hidden></canvas>
+  </main>
+
+  <main id="ruler-mode" hidden>
+    <p id="r-notice" class="r-notice" role="status" aria-live="polite"></p>
+    <section class="ribbon-panel" aria-labelledby="r-ribbon-heading">
+      <div class="heading"><h2 id="r-ribbon-heading">Cinder ribbon · central modular ruler</h2><span class="stamp" id="r-lot"></span></div>
+      <p class="explain">Each actual fold calibrates its own odd modulus m and keeps the unique central representative out in [−(m−1)/2, (m−1)/2]. The signed carry q=(raw−out)/m is computed on the signed raw directly.</p>
+      <div id="r-facings"></div>
+      <div id="r-loom"></div>
+      <div class="buttons utility">
+        <button id="r-csv" type="button">Download ruler CSV</button>
+        <button id="r-card" type="button">Download ambiguous old carry PNG</button>
+        <label class="file">Open old carry PNG<input id="r-old-file" type="file" accept=".png,image/png"></label>
+      </div>
+      <p id="r-old-status"></p>
+    </section>
+    <div class="columns">
+      <section class="panel" aria-labelledby="r-plan-heading"><h2 id="r-plan-heading">Modular fold order</h2><div id="r-planner"></div></section>
+      <section class="panel" aria-labelledby="r-history-heading"><h2 id="r-history-heading">Actual modular folds</h2><div id="r-history"></div></section>
+    </div>
+    <section class="panel" aria-labelledby="r-racks-heading"><h2 id="r-racks-heading">Independent verification racks</h2><div id="r-racks"></div></section>
   </main>
 </body>
 </html>

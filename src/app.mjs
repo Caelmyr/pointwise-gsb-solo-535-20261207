@@ -4,6 +4,7 @@ import {begin, finished, groups, join, output, physical, read, sign} from './jou
 import {meets, plans, validLimits} from './orders.mjs';
 import {inspect, mount, receive} from './receiver.mjs';
 import {defaultLimits, docks, gapName, operands, plates, readOrder, receiptLimits} from './stock.mjs';
+import {bindRuler, renderRuler} from './ruler-app.mjs';
 
 const q = id => document.getElementById(id);
 const lot = () => Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -146,4 +147,14 @@ q('old-file').onchange=async event=>{
     data.old=true;notify('Old tally registered for further readings.');render();
   }catch(error){notify(error.message,true);}finally{input.value='';}
 };
+const setMode=ruler=>{
+  q('mode-normal').setAttribute('aria-pressed',String(!ruler));
+  q('mode-ruler').setAttribute('aria-pressed',String(ruler));
+  q('normal-mode').hidden=ruler;q('ruler-mode').hidden=!ruler;
+  q('normal-header').hidden=ruler;q('ruler-header').hidden=!ruler;
+  if(ruler)renderRuler();
+};
+q('mode-normal').onclick=()=>setMode(false);
+q('mode-ruler').onclick=()=>setMode(true);
+bindRuler();
 render();

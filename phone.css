@@ -1,0 +1,15 @@
+/* Independent 390px phone frame: the layout is fixed to a 390 CSS pixel viewport. */
+html,body{margin:0;padding:0}
+body{background:#2c1b13;min-height:100vh;display:flex;justify-content:center}
+.phone-shell{width:390px;max-width:100%;background:var(--paper);min-height:100vh;padding:.72rem .68rem;display:grid;gap:.7rem;align-content:start}
+.phone-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:3px solid #ab6940;padding-bottom:.5rem}
+.phone-head h1{font-size:1.35rem;letter-spacing:-.02em}
+.phone-shell .panel{padding:.66rem}
+.phone-shell .buttons{gap:.4rem}
+.phone-shell button,.phone-shell .file{min-height:40px;font-size:.74rem;padding:.4rem .5rem}
+.phone-table{font-size:.68rem}
+.phone-table td,.phone-table th{padding:.26rem .16rem}
+#notice{min-height:1.1rem;font-size:.78rem;color:var(--green);margin:0}
+#notice.error{color:var(--red)}
+tr.unknown{color:var(--muted)}
+@media(max-width:390px){.phone-shell{width:100%}}

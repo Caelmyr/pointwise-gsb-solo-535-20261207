@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Clause Loom · 390px rack frame</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="phone.css">
+  <script type="module" src="src/phone-app.mjs"></script>
+</head>
+<body data-frame="rack">
+  <main class="phone-shell">
+    <header class="phone-head">
+      <h1>Clause Loom phone</h1>
+      <span class="stamp" id="frame-badge"></span>
+    </header>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <h2 id="frame-title">No rack continuation loaded</h2>
+      <p class="explain">Open this frame as <code>rack-phone.html?rack=Exact</code>, <code>?rack=Wide</code> or <code>?rack=Covered</code>. Each rack is its own independent 390px frame and rejects another rack's packet. Local rulers are read in the fixed order G1 then G2, G0, G4, G3. A covered or unread ruler stays unknown and is never filled with zero.</p>
+      <div class="buttons utility">
+        <label class="file">Open rack packet<input id="open" type="file" accept=".json,application/json"></label>
+        <button id="download" type="button">Download continued packet</button>
+        <button id="download-ruler-csv" type="button">Ruler CSV</button>
+        <button id="download-csv" type="button" hidden>Rack CSV</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Local replay</h2>
+      <table class="history phone-table"><thead><tr><th>Gap</th><th>Children</th><th>m</th><th>raw</th><th>q</th><th>out</th></tr></thead><tbody id="steps"></tbody></table>
+      <p class="readout" id="verdict"></p>
+      <div class="buttons" id="actions"></div>
+    </section>
+  </main>
+</body>
+</html>
